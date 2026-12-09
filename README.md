@@ -140,7 +140,7 @@ cmake --build build
 ## Documentation and support
 
 Full documentation is available at
-[test-develop.galbot.work/docs/astradev](https://test-develop.galbot.work/docs/astradev). Each release note lists
+[develop.galbot.com/docs/astradev](https://develop.galbot.com/docs/astradev). Each release note lists
 the changes in that version.
 
 - Packaging or installation problems: open an issue in this repository.
