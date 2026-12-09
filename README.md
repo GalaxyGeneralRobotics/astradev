@@ -1,0 +1,114 @@
+# AstraDev
+
+[English](README.md) | [简体中文](README.zh-CN.md)
+
+**Secondary-development SDK for Galbot embodied-intelligence robots.**
+
+[![Latest release](https://img.shields.io/github/v/release/GalaxyGeneralRobotics/astradev?label=release)](https://github.com/GalaxyGeneralRobotics/astradev/releases)
+[![License](https://img.shields.io/badge/license-proprietary-blue)](#license)
+
+> This repository hosts release notes and prebuilt binaries only. Source code is
+> not distributed here. Download artifacts from
+> [Releases](https://github.com/GalaxyGeneralRobotics/astradev/releases).
+
+## What is AstraDev
+
+AstraDev (银河工坊) is the developer toolkit for Galbot robots. It exposes a
+robot's devices, sensors, motion, navigation and perception through stable C++
+and Python interfaces, so integrators can build their own applications on top
+of the robot instead of adapting to a fixed product.
+
+- One SDK line covers the Galbot G series, S series and ET series; model
+  differences are handled inside the SDK.
+- The Galbot G and S series build on Galbot Base System (GBS).
+  **This release supports GBS 1.18.3 only.** ET series packages bundle the
+  runtime libraries they need.
+- Designed to be embedded: applications link the SDK as a library, and
+  simultaneous control of one robot is arbitrated inside the SDK rather than
+  left to the integrator.
+
+## Packages
+
+Each release attaches Debian packages for the following targets. Assets are
+named `<package>_<version>~<codename>_<arch>.deb`.
+
+| Target | Arch | OS | Production package | Development package |
+| --- | --- | --- | --- | --- |
+| Galbot G / S series | arm64 | Ubuntu 20.04 (focal) | `astradev-sdk` | `astradev-sdk-dev` |
+| Galbot G / S series | arm64 | Ubuntu 24.04 (noble) | `astradev-sdk` | `astradev-sdk-dev` |
+| Galbot simulation | amd64 | Ubuntu 24.04 (noble) | `astradev-sdk` | `astradev-sdk-dev` |
+| Galbot ET series | arm64 | Ubuntu 22.04 (jammy) | `astradev-sdk-et` | `astradev-sdk-et-dev` |
+
+- The **production** package contains the runtime: shared libraries, resources,
+  CLI, daemon and Python modules. Third-party runtime libraries come from the
+  target system; the ET package bundles the runtime libraries it needs.
+- The **development** package adds headers, CMake package configuration and
+  examples for C++ development. It does not carry third-party libraries or
+  headers; those come from your build toolchain.
+- Both variants install to the same prefix and cannot coexist.
+- Galbot G / S packages are built against GBS 1.18.3; this release supports
+  that version only.
+
+## Layers
+
+| Layer | Component | Responsibility |
+| --- | --- | --- |
+| Core | `core` | Device description, sensors, data subscription, parameters, events and faults. |
+| Capability | `mobility` | Navigation and mobile-base control. |
+| Capability | `motion` | Arm and joint motion, kinematics. |
+| Capability | `perception` | Model instances and inference. |
+| Tool | `cli` | Non-interactive robot queries and control. |
+| Tool | `console` | Browser-based robot overview, sensor data, events, faults and teaching. |
+
+The Python package `astradev_lib` is the Python interface to the core and
+capability layers (`astradev_lib.core`, `.mobility`, `.motion`,
+`.perception`), not a separate layer.
+
+## Install
+
+```sh
+sudo dpkg -i astradev-sdk_<version>~<codename>_<arch>.deb
+source /opt/astradev-galbot-local/setup.bash
+```
+
+The packages intentionally write no system-wide environment entries; you must
+source `setup.bash` in every shell that uses the SDK.
+
+```python
+from astradev_lib import core
+
+core.initialize()
+print(core.get_version(), core.is_running())
+
+identity = core.description.get_identity_info()
+hardware = core.description.get_hardware_info()
+software = core.description.get_software_info()
+
+print(identity)
+print(len(hardware.sensors), "sensors")
+print(software.os_version)
+```
+
+## Documentation and support
+
+Full documentation is available at
+[developer.galbot.com](https://developer.galbot.com/). Each release note lists
+the changes in that version.
+
+- Packaging or installation problems: open an issue in this repository.
+- SDK access and technical support: contact Galbot.
+
+## Versioning
+
+AstraDev follows Semantic Versioning (`MAJOR.MINOR.PATCH`): incompatible
+interface changes bump MAJOR, backward-compatible features bump MINOR, and
+backward-compatible fixes bump PATCH. This release is `1.0.0`, the first stable
+release; interfaces are stable from this version.
+
+## License
+
+AstraDev is proprietary software of Galbot, Inc.
+Copyright (c) 2023-2026 Galbot. All rights reserved.
+
+The binaries are provided for use under the Galbot SDK license agreement.
+Unauthorized copying, redistribution or disclosure is prohibited.
