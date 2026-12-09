@@ -96,12 +96,10 @@ set(CMAKE_EXE_LINKER_FLAGS_INIT "${CMAKE_EXE_LINKER_FLAGS_INIT} -Wl,--allow-shli
 project(myapp LANGUAGES CXX)
 
 find_package(AstraDevCore CONFIG REQUIRED)
-find_package(AstraDevMotion CONFIG REQUIRED)
 
 add_executable(myapp main.cpp)
 target_link_libraries(myapp PRIVATE
   AstraDevCore::astradev_core
-  AstraDevMotion::astradev_motion
 )
 ```
 
@@ -111,7 +109,6 @@ target_link_libraries(myapp PRIVATE
 #include <iostream>
 
 #include "core/core.hpp"
-#include "motion/motion.hpp"
 
 int main() {
   auto core = astradev_core::Core::Create();
@@ -128,20 +125,8 @@ int main() {
   const auto hardware = core->GetDescription().GetHardwareInfo();
   std::cout << "Sensors: " << hardware.sensors.size() << '\n';
 
-  astradev_motion::Motion motion;
-  const auto motion_ready = motion.Initialize(core);
-  if (!motion_ready) {
-    std::cerr << "Motion initialization failed: " << motion_ready.message
-              << '\n';
-    core->Close();
-    return 2;
-  }
-  std::cout << "Candidate tools: "
-            << motion.GetSupportedToolList().size() << '\n';
-
-  const auto closed = motion.Close();
   core->Close();
-  return closed ? 0 : 3;
+  return 0;
 }
 ```
 
