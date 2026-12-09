@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**面向银河通用具身智能机器人的二次开发 SDK。**
+**面向具身智能开发者的全流程工具体系。**
 
 [![最新版本](https://img.shields.io/github/v/release/GalaxyGeneralRobotics/astradev?label=release)](https://github.com/GalaxyGeneralRobotics/astradev/releases)
 [![许可证](https://img.shields.io/badge/license-proprietary-blue)](#许可证)
@@ -12,9 +12,10 @@
 
 ## 这是什么
 
-AstraDev（银河工坊）是银河通用机器人的开发者套件。它用稳定的 C++ 与 Python
-接口开放机器人的设备、传感器、运动、导航与感知能力，让集成方在机器人之上开发
-自己的应用，而不是围绕一个固定产品做适配。
+AstraDev（银河工坊）是面向具身智能开发者的全流程工具体系，贯通数据采集与模型训练、
+算法与应用开发、仿真与真机验证、系统集成与部署运维，支撑具身智能从研发到落地。
+
+开发者可以使用底层接口自行实现算法，也可以组合通用能力、工具和拓展组件完成业务目标。
 
 - 一条 SDK 版本线覆盖银河通用 G 系列、S 系列与 ET 系列，机型差异由 SDK 内部承担。
 - 银河通用 G、S 系列基于 GBS（Galbot Base System）构建。

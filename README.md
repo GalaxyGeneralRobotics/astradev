@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**Secondary-development SDK for Galbot embodied-intelligence robots.**
+**An end-to-end toolchain for embodied-AI developers.**
 
 [![Latest release](https://img.shields.io/github/v/release/GalaxyGeneralRobotics/astradev?label=release)](https://github.com/GalaxyGeneralRobotics/astradev/releases)
 [![License](https://img.shields.io/badge/license-proprietary-blue)](#license)
@@ -13,10 +13,15 @@
 
 ## What is AstraDev
 
-AstraDev (银河工坊) is the developer toolkit for Galbot robots. It exposes a
-robot's devices, sensors, motion, navigation and perception through stable C++
-and Python interfaces, so integrators can build their own applications on top
-of the robot instead of adapting to a fixed product.
+AstraDev (银河工坊) is an end-to-end toolchain for embodied-AI developers. It
+spans data collection and model training, algorithm and application
+development, simulation and real-robot validation, and system integration,
+deployment and operations, supporting embodied-AI work from research to
+production.
+
+Developers can implement their own algorithms through the low-level
+interfaces, or combine the built-in capabilities, tools and extension
+components to meet their business goals.
 
 - One SDK line covers the Galbot G series, S series and ET series; model
   differences are handled inside the SDK.
