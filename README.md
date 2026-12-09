@@ -23,13 +23,13 @@ Developers can implement their own algorithms through the low-level
 interfaces, or combine the built-in capabilities, tools and extension
 components to meet their business goals.
 
-- One SDK line covers the Galbot G series, S series and ET series; model
-  differences are handled inside the SDK.
+- One product line covers the Galbot G series, S series and ET series; model
+  differences are handled inside AstraDev.
 - The Galbot G and S series build on Galbot Base System (GBS).
   **This release supports GBS 1.18.3 only.** ET series packages bundle the
   runtime libraries they need.
-- Designed to be embedded: applications link the SDK as a library, and
-  simultaneous control of one robot is arbitrated inside the SDK rather than
+- Designed to be embedded: applications link AstraDev as a library, and
+  simultaneous control of one robot is arbitrated inside AstraDev rather than
   left to the integrator.
 
 ## Packages
@@ -77,7 +77,7 @@ source /opt/astradev-galbot-local/setup.bash
 ```
 
 The packages intentionally write no system-wide environment entries; you must
-source `setup.bash` in every shell that uses the SDK.
+source `setup.bash` in every shell that uses AstraDev.
 
 ```python
 from astradev_lib import core
@@ -101,7 +101,7 @@ Full documentation is available at
 the changes in that version.
 
 - Packaging or installation problems: open an issue in this repository.
-- SDK access and technical support: contact Galbot.
+- AstraDev access and technical support: contact Galbot.
 
 ## Versioning
 
@@ -115,5 +115,5 @@ release; interfaces are stable from this version.
 AstraDev is proprietary software of Galbot, Inc.
 Copyright (c) 2023-2026 Galbot. All rights reserved.
 
-The binaries are provided for use under the Galbot SDK license agreement.
+The binaries are provided for use under the applicable Galbot license agreement.
 Unauthorized copying, redistribution or disclosure is prohibited.

@@ -17,11 +17,11 @@ AstraDev（银河工坊）是面向具身智能开发者的全流程工具体系
 
 开发者可以使用底层接口自行实现算法，也可以组合通用能力、工具和拓展组件完成业务目标。
 
-- 一条 SDK 版本线覆盖银河通用 G 系列、S 系列与 ET 系列，机型差异由 SDK 内部承担。
+- 一条产品版本线覆盖银河通用 G 系列、S 系列与 ET 系列，机型差异由 AstraDev 内部承担。
 - 银河通用 G、S 系列基于 GBS（Galbot Base System）构建。
   **当前版本仅支持 GBS 1.18.3。** ET 系列的软件包自带其运行所需的运行库。
-- 为「被集成」而设计：应用以库的形式链接 SDK，对同一台机器人的并发控制由 SDK
-  内部仲裁，不留给集成方自行协调。
+- 为「被集成」而设计：应用以库的形式链接 AstraDev，对同一台机器人的并发控制由
+  AstraDev 内部仲裁，不留给集成方自行协调。
 
 ## 软件包
 
@@ -63,7 +63,7 @@ sudo dpkg -i astradev-sdk_<版本>~<发行版代号>_<架构>.deb
 source /opt/astradev-galbot-local/setup.bash
 ```
 
-软件包不会写入系统级环境变量；每个使用 SDK 的 shell 都需要 source
+软件包不会写入系统级环境变量；每个使用 AstraDev 的 shell 都需要 source
 `setup.bash`。
 
 ```python
@@ -87,7 +87,7 @@ print(software.os_version)
 见对应的 Release Notes。
 
 - 打包或安装问题：在本仓库提交 Issue。
-- SDK 获取与技术支持：联系银河通用。
+- AstraDev 获取与技术支持：联系银河通用。
 
 ## 版本
 
@@ -100,5 +100,5 @@ AstraDev 遵循语义化版本（`MAJOR.MINOR.PATCH`）：不兼容的接口变�
 AstraDev 是银河通用机器人（Galbot, Inc.）的专有软件。
 Copyright (c) 2023-2026 Galbot. All rights reserved.
 
-二进制依据与银河通用签署的 SDK 许可协议提供使用。未经授权的复制、再分发或披露
+二进制依据与银河通用签署的相关许可协议提供使用。未经授权的复制、再分发或披露
 均被禁止。
