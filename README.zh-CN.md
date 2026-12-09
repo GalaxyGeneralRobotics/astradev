@@ -78,7 +78,7 @@ cmake_minimum_required(VERSION 3.16)
 # AstraDev links runtime libraries that exist only on the target robot
 # (CUDA, NvBufSurface, embosa). They are not present on a development host
 # and are only needed at run time, so allow unresolved symbols in shared
-# libraries. Put this line in toolchain.cmake.
+# libraries.
 set(CMAKE_EXE_LINKER_FLAGS_INIT "${CMAKE_EXE_LINKER_FLAGS_INIT} -Wl,--allow-shlib-undefined")
 
 project(myapp LANGUAGES CXX)
@@ -91,7 +91,6 @@ target_link_libraries(myapp PRIVATE
 )
 ```
 
-这一行应放进 `toolchain.cmake`。
 
 `main.cpp`：
 
