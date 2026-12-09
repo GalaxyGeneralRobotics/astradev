@@ -2,7 +2,8 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**面向具身智能开发者的全流程工具体系。**
+**AstraDev（银河工坊）是面向具身智能开发者的全流程工具体系，贯通数据采集与模型训练、
+算法与应用开发、仿真与真机验证、系统集成与部署运维，支撑具身智能从研发到落地。**
 
 [![最新版本](https://img.shields.io/github/v/release/GalaxyGeneralRobotics/astradev?label=release)](https://github.com/GalaxyGeneralRobotics/astradev/releases)
 [![许可证](https://img.shields.io/badge/license-proprietary-blue)](#许可证)
@@ -10,18 +11,12 @@
 > 本仓库只存放发布说明和预编译二进制，不包含源代码。所有下载物均附在
 > [Releases](https://github.com/GalaxyGeneralRobotics/astradev/releases) 页面。
 
-## 这是什么
+## 主要特性
 
-AstraDev（银河工坊）是面向具身智能开发者的全流程工具体系，贯通数据采集与模型训练、
-算法与应用开发、仿真与真机验证、系统集成与部署运维，支撑具身智能从研发到落地。
-
-开发者可以使用底层接口自行实现算法，也可以组合通用能力、工具和拓展组件完成业务目标。
-
-- 一条产品版本线覆盖银河通用 G 系列、S 系列与 ET 系列，机型差异由 AstraDev 内部承担。
-- 银河通用 G、S 系列基于 GBS（Galbot Base System）构建。
-  **当前版本仅支持 GBS 1.18.3。** ET 系列的软件包自带其运行所需的运行库。
-- 为「被集成」而设计：应用以库的形式链接 AstraDev，对同一台机器人的并发控制由
-  AstraDev 内部仲裁，不留给集成方自行协调。
+- **现成能力，直接调用** — 提供物品感知、避障移动、全身控制算法，直接组合作业流程。
+- **底层开放，按需拓展** — 开放原始传感器和执行器驱动，接入自定义末端、算法、模型。
+- **开发运维，一站满足** — 环境配置、示教调试、现场建图、故障诊断一站式集成。
+- **稳定维护，原厂支持** — 版本每周更新、问题快速修复、全天候技术支持。
 
 ## 软件包
 

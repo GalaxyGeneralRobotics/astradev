@@ -2,7 +2,10 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**An end-to-end toolchain for embodied-AI developers.**
+**AstraDev (银河工坊) is an end-to-end toolchain for embodied-AI developers, spanning data
+collection and model training, algorithm and application development, simulation and
+real-robot validation, and system integration, deployment and operations, supporting
+embodied-AI work from research to production.**
 
 [![Latest release](https://img.shields.io/github/v/release/GalaxyGeneralRobotics/astradev?label=release)](https://github.com/GalaxyGeneralRobotics/astradev/releases)
 [![License](https://img.shields.io/badge/license-proprietary-blue)](#license)
@@ -11,26 +14,16 @@
 > not distributed here. Download artifacts from
 > [Releases](https://github.com/GalaxyGeneralRobotics/astradev/releases).
 
-## What is AstraDev
+## Highlights
 
-AstraDev (银河工坊) is an end-to-end toolchain for embodied-AI developers. It
-spans data collection and model training, algorithm and application
-development, simulation and real-robot validation, and system integration,
-deployment and operations, supporting embodied-AI work from research to
-production.
-
-Developers can implement their own algorithms through the low-level
-interfaces, or combine the built-in capabilities, tools and extension
-components to meet their business goals.
-
-- One product line covers the Galbot G series, S series and ET series; model
-  differences are handled inside AstraDev.
-- The Galbot G and S series build on Galbot Base System (GBS).
-  **This release supports GBS 1.18.3 only.** ET series packages bundle the
-  runtime libraries they need.
-- Designed to be embedded: applications link AstraDev as a library, and
-  simultaneous control of one robot is arbitrated inside AstraDev rather than
-  left to the integrator.
+- **Ready-made capabilities, use directly** — Object perception, obstacle-avoiding
+  navigation and whole-body control algorithms, ready to combine into workflows.
+- **Open low-level interfaces, extend as needed** — Raw sensor and actuator drivers
+  are exposed for custom end effectors, algorithms and models.
+- **One-stop development and operations** — Environment setup, teaching and
+  debugging, on-site mapping and fault diagnosis in one integrated toolchain.
+- **Stable maintenance, vendor support** — Weekly releases, fast fixes and
+  round-the-clock technical support.
 
 ## Packages
 
