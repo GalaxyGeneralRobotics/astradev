@@ -5,7 +5,7 @@
 **AstraDev（银河工坊）是面向具身智能开发者的全流程工具体系，贯通数据采集与模型训练、
 算法与应用开发、仿真与真机验证、系统集成与部署运维，支撑具身智能从研发到落地。**
 
-更多信息见 [develop.galbot.com](https://develop.galbot.com/)。
+更多信息见 [developer.galbot.com](https://developer.galbot.com/)。
 
 [![最新版本](https://img.shields.io/github/v/release/GalaxyGeneralRobotics/astradev?label=release)](https://github.com/GalaxyGeneralRobotics/astradev/releases)
 [![许可证](https://img.shields.io/badge/license-proprietary-blue)](#许可证)
@@ -125,7 +125,7 @@ cmake --build build
 
 ## 文档与支持
 
-完整文档见 [develop.galbot.com/docs/astradev](https://develop.galbot.com/docs/astradev)。每个版本的变更
+完整文档见 [developer.galbot.com/docs/astradev](https://developer.galbot.com/docs/astradev)。每个版本的变更
 见对应的 Release Notes。
 
 - 打包或安装问题：在本仓库提交 Issue。

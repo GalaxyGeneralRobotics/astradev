@@ -7,7 +7,7 @@ collection and model training, algorithm and application development, simulation
 real-robot validation, and system integration, deployment and operations, supporting
 embodied-AI work from research to production.**
 
-See [develop.galbot.com](https://develop.galbot.com/) for more information.
+See [developer.galbot.com](https://developer.galbot.com/) for more information.
 
 [![Latest release](https://img.shields.io/github/v/release/GalaxyGeneralRobotics/astradev?label=release)](https://github.com/GalaxyGeneralRobotics/astradev/releases)
 [![License](https://img.shields.io/badge/license-proprietary-blue)](#license)
@@ -135,7 +135,7 @@ cmake --build build
 ## Documentation and support
 
 Full documentation is available at
-[develop.galbot.com/docs/astradev](https://develop.galbot.com/docs/astradev). Each release note lists
+[developer.galbot.com/docs/astradev](https://developer.galbot.com/docs/astradev). Each release note lists
 the changes in that version.
 
 - Packaging or installation problems: open an issue in this repository.
