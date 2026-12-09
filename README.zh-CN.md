@@ -51,6 +51,8 @@ source /opt/astradev-galbot-local/setup.bash
 软件包不会写入系统级环境变量；每个使用 AstraDev 的 shell 都需要 source
 `setup.bash`。
 
+### Python
+
 ```python
 from astradev_lib import core
 
@@ -64,6 +66,80 @@ software = core.description.get_software_info()
 print(identity)
 print(len(hardware.sensors), "sensors")
 print(software.os_version)
+```
+
+### C++
+
+`CMakeLists.txt`：
+
+```cmake
+cmake_minimum_required(VERSION 3.16)
+
+# AstraDev links runtime libraries that exist only on the target robot
+# (CUDA, NvBufSurface, embosa). They are not present on a development host
+# and are only needed at run time, so allow unresolved symbols in shared
+# libraries. Put this line in toolchain.cmake.
+set(CMAKE_EXE_LINKER_FLAGS_INIT "${CMAKE_EXE_LINKER_FLAGS_INIT} -Wl,--allow-shlib-undefined")
+
+project(myapp LANGUAGES CXX)
+
+find_package(AstraDevCore CONFIG REQUIRED)
+find_package(AstraDevMotion CONFIG REQUIRED)
+
+add_executable(myapp main.cpp)
+target_link_libraries(myapp PRIVATE
+  AstraDevCore::astradev_core
+  AstraDevMotion::astradev_motion
+)
+```
+
+这一行应放进 `toolchain.cmake`。
+
+`main.cpp`：
+
+```cpp
+#include <iostream>
+
+#include "core/core.hpp"
+#include "motion/motion.hpp"
+
+int main() {
+  auto core = astradev_core::Core::Create();
+  const auto initialized = core->Initialize();
+  if (!initialized) {
+    std::cerr << "Core initialization failed: " << initialized.message
+              << '\n';
+    return 1;
+  }
+
+  std::cout << "AstraDev " << core->Version()
+            << ", running: " << core->IsRunning() << '\n';
+
+  const auto hardware = core->GetDescription().GetHardwareInfo();
+  std::cout << "Sensors: " << hardware.sensors.size() << '\n';
+
+  astradev_motion::Motion motion;
+  const auto motion_ready = motion.Initialize(core);
+  if (!motion_ready) {
+    std::cerr << "Motion initialization failed: " << motion_ready.message
+              << '\n';
+    core->Close();
+    return 2;
+  }
+  std::cout << "Candidate tools: "
+            << motion.GetSupportedToolList().size() << '\n';
+
+  const auto closed = motion.Close();
+  core->Close();
+  return closed ? 0 : 3;
+}
+```
+
+在包含这两个文件的目录中构建：
+
+```sh
+cmake -B build -DCMAKE_PREFIX_PATH=/opt/astradev-galbot-local
+cmake --build build
 ```
 
 ## 文档与支持
