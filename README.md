@@ -7,6 +7,8 @@ collection and model training, algorithm and application development, simulation
 real-robot validation, and system integration, deployment and operations, supporting
 embodied-AI work from research to production.**
 
+See [develop.galbot.com](https://develop.galbot.com/) for more information.
+
 [![Latest release](https://img.shields.io/github/v/release/GalaxyGeneralRobotics/astradev?label=release)](https://github.com/GalaxyGeneralRobotics/astradev/releases)
 [![License](https://img.shields.io/badge/license-proprietary-blue)](#license)
 
