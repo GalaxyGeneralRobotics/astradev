@@ -41,7 +41,6 @@ named `<package>_<version>~<codename>_<arch>.deb`.
 | --- | --- | --- | --- | --- |
 | Galbot G / S series | arm64 | Ubuntu 20.04 (focal) | `astradev-sdk` | `astradev-sdk-dev` |
 | Galbot G / S series | arm64 | Ubuntu 24.04 (noble) | `astradev-sdk` | `astradev-sdk-dev` |
-| Galbot simulation | amd64 | Ubuntu 24.04 (noble) | `astradev-sdk` | `astradev-sdk-dev` |
 | Galbot ET series | arm64 | Ubuntu 22.04 (jammy) | `astradev-sdk-et` | `astradev-sdk-et-dev` |
 
 - The **production** package contains the runtime: shared libraries, resources,
@@ -53,21 +52,6 @@ named `<package>_<version>~<codename>_<arch>.deb`.
 - Both variants install to the same prefix and cannot coexist.
 - Galbot G / S packages are built against GBS 1.18.3; this release supports
   that version only.
-
-## Layers
-
-| Layer | Component | Responsibility |
-| --- | --- | --- |
-| Core | `core` | Device description, sensors, data subscription, parameters, events and faults. |
-| Capability | `mobility` | Navigation and mobile-base control. |
-| Capability | `motion` | Arm and joint motion, kinematics. |
-| Capability | `perception` | Model instances and inference. |
-| Tool | `cli` | Non-interactive robot queries and control. |
-| Tool | `console` | Browser-based robot overview, sensor data, events, faults and teaching. |
-
-The Python package `astradev_lib` is the Python interface to the core and
-capability layers (`astradev_lib.core`, `.mobility`, `.motion`,
-`.perception`), not a separate layer.
 
 ## Install
 

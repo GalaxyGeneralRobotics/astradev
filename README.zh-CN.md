@@ -32,7 +32,6 @@ AstraDev（银河工坊）是面向具身智能开发者的全流程工具体系
 | --- | --- | --- | --- | --- |
 | 银河通用 G / S 系列 | arm64 | Ubuntu 20.04 (focal) | `astradev-sdk` | `astradev-sdk-dev` |
 | 银河通用 G / S 系列 | arm64 | Ubuntu 24.04 (noble) | `astradev-sdk` | `astradev-sdk-dev` |
-| 银河通用仿真 | amd64 | Ubuntu 24.04 (noble) | `astradev-sdk` | `astradev-sdk-dev` |
 | 银河通用 ET 系列 | arm64 | Ubuntu 22.04 (jammy) | `astradev-sdk-et` | `astradev-sdk-et-dev` |
 
 - **生产包**负责运行面：共享库、资源文件、CLI、daemon 与 Python 模块。第三方
@@ -41,20 +40,6 @@ AstraDev（银河工坊）是面向具身智能开发者的全流程工具体系
   第三方运行库和第三方头文件，这些由开发机自己的工具链提供。
 - 生产包与开发包安装到同一前缀，不能共存。
 - 银河通用 G / S 系列软件包基于 GBS 1.18.3 构建，当前版本仅支持该版本。
-
-## 分层
-
-| 层 | 组件 | 职责 |
-| --- | --- | --- |
-| Core | `core` | 设备描述、传感器、数据订阅、参数、事件与故障。 |
-| Capability | `mobility` | 导航与移动底盘控制。 |
-| Capability | `motion` | 机械臂与关节运动、运动学。 |
-| Capability | `perception` | 模型实例与推理。 |
-| Tool | `cli` | 非交互式查询与控制。 |
-| Tool | `console` | 浏览器查看机器人信息、传感器数据、事件故障与示教。 |
-
-Python 包 `astradev_lib` 是 core 与 capability 两层的 Python 接口
-（`astradev_lib.core`、`.mobility`、`.motion`、`.perception`），不属于独立分层。
 
 ## 安装
 
