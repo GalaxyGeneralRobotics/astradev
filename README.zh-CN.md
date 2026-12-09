@@ -129,7 +129,7 @@ cmake --build build
 
 ## 文档与支持
 
-完整文档见 [developer.galbot.com](https://developer.galbot.com/)。每个版本的变更
+完整文档见 [test-develop.galbot.work/docs/astradev](https://test-develop.galbot.work/docs/astradev)。每个版本的变更
 见对应的 Release Notes。
 
 - 打包或安装问题：在本仓库提交 Issue。
